@@ -1,25 +1,29 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import LoginForm from "./login-form";
 
 export default function LoginPage() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-muted/40 px-4">
-      <div className="w-full max-w-sm space-y-6">
-        <div className="text-center space-y-1">
-          <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary mb-3">
-            <span className="text-primary-foreground text-lg font-bold">N</span>
-          </div>
-          <h1 className="text-2xl font-semibold tracking-tight">Login to Nurture 360</h1>
-          <p className="text-sm text-muted-foreground">
-            Enter your phone number to continue
-          </p>
-        </div>
-        <Card className="shadow-sm">
-          <CardContent className="pt-6">
+      <div className="w-full max-w-sm">
+        <Card className="shadow-lg ring-1 ring-border/60">
+          <CardHeader className="flex flex-col items-center text-center gap-3 px-8 pt-8 pb-2">
+            <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-primary">
+              <span className="text-primary-foreground text-xl font-bold tracking-tight">N</span>
+            </div>
+            <div className="space-y-1">
+              <CardTitle className="text-lg font-semibold tracking-tight">
+                Login to Nurture 360
+              </CardTitle>
+              <CardDescription className="text-sm">
+                Enter your mobile number to continue
+              </CardDescription>
+            </div>
+          </CardHeader>
+          <CardContent className="px-8 pt-5 pb-8">
             <LoginForm />
           </CardContent>
         </Card>
-        <p className="text-center text-xs text-muted-foreground">
+        <p className="text-center text-xs text-muted-foreground mt-5">
           Nurture 360 · Healthcare Platform
         </p>
       </div>

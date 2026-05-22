@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -33,15 +34,17 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="w-full">
+    <div className="w-full space-y-5">
+      <Separator />
+
       {step === "phone" ? (
         <form onSubmit={handleSendOtp} className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="phone" className="text-sm font-medium text-foreground/80">
+          <div className="space-y-2">
+            <Label htmlFor="phone" className="text-sm font-medium">
               Mobile Number
             </Label>
-            <div className="flex items-center gap-2">
-              <span className="flex h-9 items-center rounded-md border border-input bg-muted px-3 text-sm text-muted-foreground select-none">
+            <div className="flex gap-2">
+              <span className="inline-flex h-9 items-center rounded-md border border-input bg-muted px-3 text-sm text-muted-foreground select-none whitespace-nowrap">
                 +91
               </span>
               <Input
@@ -50,20 +53,24 @@ export default function LoginForm() {
                 placeholder="98765 43210"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="flex-1 tracking-wide"
+                className="flex-1"
                 autoFocus
               />
             </div>
           </div>
-          <Button type="submit" className="w-full" disabled={loading || !phone.trim()}>
+          <Button
+            type="submit"
+            className="w-full h-9 mt-1"
+            disabled={loading || !phone.trim()}
+          >
             {loading ? "Sending OTP…" : "Send OTP"}
           </Button>
         </form>
       ) : (
         <form onSubmit={handleVerify} className="space-y-4">
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <Label htmlFor="otp" className="text-sm font-medium text-foreground/80">
+          <div className="space-y-2">
+            <div className="flex items-baseline justify-between">
+              <Label htmlFor="otp" className="text-sm font-medium">
                 One-Time Password
               </Label>
               <button
@@ -74,8 +81,8 @@ export default function LoginForm() {
                 Change number
               </button>
             </div>
-            <p className="text-xs text-muted-foreground">
-              OTP sent to +91 {phone}
+            <p className="text-xs text-muted-foreground -mt-1">
+              OTP sent to <span className="font-medium text-foreground">+91 {phone}</span>
             </p>
             <Input
               id="otp"
@@ -85,11 +92,15 @@ export default function LoginForm() {
               value={otp}
               onChange={(e) => setOtp(e.target.value)}
               maxLength={6}
-              className="tracking-[0.4em] text-center font-mono text-lg"
+              className="tracking-[0.5em] text-center font-mono text-base h-11"
               autoFocus
             />
           </div>
-          <Button type="submit" className="w-full" disabled={loading || !otp.trim()}>
+          <Button
+            type="submit"
+            className="w-full h-9 mt-1"
+            disabled={loading || !otp.trim()}
+          >
             {loading ? "Verifying…" : "Verify & Sign In"}
           </Button>
         </form>
